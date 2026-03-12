@@ -1,2 +1,2 @@
-# Amazon-Nova-AI-Hackathon-Speech-Translator-
+# Amazon-Nova-AI-Hackathon-Text-Translator
 

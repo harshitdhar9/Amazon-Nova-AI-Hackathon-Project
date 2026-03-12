@@ -5,7 +5,7 @@ __pycache__/
 
 # C extensions
 *.so
-
+fastapi/__pycache__
 # Distribution / packaging
 .Python
 build/
@@ -205,3 +205,6 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+fastapi/__pycache__
+nextui/my-app/.env.local
+novaenv

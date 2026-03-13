@@ -29,7 +29,7 @@ export default function HomePage() {
 
   try {
 
-    const res = await fetch("http://localhost:8000/generate", {
+    const res = await fetch("https://amazon-nova-ai-hackathon-project.onrender.com/generate", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -72,7 +72,7 @@ export default function HomePage() {
 
     try {
 
-      const res = await fetch("http://localhost:8000/speak", {
+      const res = await fetch("https://amazon-nova-ai-hackathon-project.onrender.com/speak", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ text: output })

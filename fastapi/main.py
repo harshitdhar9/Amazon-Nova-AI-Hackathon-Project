@@ -2,11 +2,18 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 import boto3
 import json
+from fastapi.responses import StreamingResponse
+from io import BytesIO
 
 app = FastAPI()
 
 client = boto3.client(
     "bedrock-runtime",
+    region_name="us-east-1"
+)
+
+polly = boto3.client(
+    "polly",
     region_name="us-east-1"
 )
 
@@ -166,3 +173,25 @@ Final Output:
     return {
         "generated_text": generated_text.strip()
     }
+
+class SpeakRequest(BaseModel):
+    text: str
+    
+@app.post("/speak")
+def speak(req: SpeakRequest):
+
+    text = req.text[:3000]
+
+    response = polly.synthesize_speech(
+        Text=text,
+        OutputFormat="mp3",
+        VoiceId="Matthew",
+        Engine="neural"
+    )
+
+    audio_stream = response["AudioStream"].read()
+
+    return StreamingResponse(
+        BytesIO(audio_stream),
+        media_type="audio/mpeg"
+    )

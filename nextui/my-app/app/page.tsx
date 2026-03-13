@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useRef } from "react"
 
 export default function HomePage() {
 
@@ -11,29 +11,94 @@ export default function HomePage() {
   const [intent, setIntent] = useState("")
   const [output, setOutput] = useState("")
   const [loading, setLoading] = useState(false)
+  const [speaking, setSpeaking] = useState(false)
+  const [copied, setCopied] = useState(false)
+
+  const audioRef = useRef<HTMLAudioElement | null>(null)
 
   const handleGenerate = async () => {
 
     setLoading(true)
 
-    const res = await fetch("http://localhost:8000/generate", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        text,
-        content_type: contentType,
-        tone,
-        audience,
-        intent
+    try {
+
+      const res = await fetch("http://localhost:8000/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          text: text,
+          content_type: contentType,
+          tone: tone,
+          audience: audience,
+          intent: intent
+        })
       })
-    })
 
-    const data = await res.json()
+      const data = await res.json()
+      setOutput(data.generated_text)
 
-    setOutput(data.generated_text)
+    } catch (err) {
+      console.error(err)
+    }
+
     setLoading(false)
+  }
+
+  const handleSpeak = async () => {
+
+    if (!output) return
+
+    if (audioRef.current && speaking) {
+      audioRef.current.pause()
+      setSpeaking(false)
+      return
+    }
+
+    if (audioRef.current && !speaking) {
+      audioRef.current.play()
+      setSpeaking(true)
+      return
+    }
+
+    setSpeaking(true)
+
+    try {
+
+      const res = await fetch("http://localhost:8000/speak", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: output })
+      })
+
+      const blob = await res.blob()
+      const url = URL.createObjectURL(blob)
+
+      const audio = new Audio(url)
+      audioRef.current = audio
+
+      audio.onended = () => {
+        setSpeaking(false)
+        audioRef.current = null
+      }
+
+      audio.onerror = () => {
+        setSpeaking(false)
+        audioRef.current = null
+      }
+
+      await audio.play()
+
+    } catch (err) {
+      console.error(err)
+      setSpeaking(false)
+    }
+  }
+
+  const handleCopy = async () => {
+    if (!output) return
+    await navigator.clipboard.writeText(output)
+    setCopied(true)
+    setTimeout(() => setCopied(false), 1500)
   }
 
   return (
@@ -96,9 +161,10 @@ export default function HomePage() {
 
         <button
           onClick={handleGenerate}
-          className="mt-6 w-full bg-gradient-to-r from-purple-600 to-pink-500 text-white py-2 rounded-lg font-semibold hover:opacity-90 transition"
+          disabled={loading}
+          className="mt-6 w-full bg-gradient-to-r from-purple-600 to-pink-500 text-white py-2 rounded-lg font-semibold transition disabled:opacity-50"
         >
-          {loading ? "Generating..." : "Generate"}
+          {loading ? "⏳ Generating..." : "Generate"}
         </button>
 
       </div>
@@ -110,16 +176,32 @@ export default function HomePage() {
         </h2>
 
         <textarea
-          className="flex-1 w-full border border-gray-700 bg-gray-900 rounded-lg p-4 resize-none"
+          className={`flex-1 w-full border border-gray-700 bg-gray-900 rounded-lg p-4 resize-none transition-all duration-300
+          ${speaking ? "shadow-[0_0_20px_rgba(168,85,247,0.6)] border-purple-500" : ""}`}
           value={output}
           readOnly
+          rows={12}
           placeholder="AI generated text will appear here..."
         />
 
-        <div className="flex justify-end mt-4">
-          <button className="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition">
-            🔊 Read
+        <div className="flex justify-end gap-3 mt-4">
+
+          <button
+            onClick={handleCopy}
+            disabled={!output}
+            className="bg-gray-700 text-white px-4 py-2 rounded-lg hover:bg-gray-600 transition disabled:opacity-50"
+          >
+            {copied ? "Copied!" : "Copy"}
           </button>
+
+          <button
+            onClick={handleSpeak}
+            disabled={!output}
+            className="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition"
+          >
+            {speaking ? "⏸ Pause" : "🔊 Read"}
+          </button>
+
         </div>
 
       </div>

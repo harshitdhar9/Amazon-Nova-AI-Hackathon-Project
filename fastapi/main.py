@@ -107,23 +107,30 @@ def bedrock_test():
 def generate(req: GenerateRequest):
 
     prompt = f"""
-You are a professional writing assistant.
+You are an expert professional writer and content strategist.
 
-Rewrite the following text according to the specifications.
+Your job is to transform the user's text into high-quality writing that matches the requested style and audience.
 
 Content Type: {req.content_type}
 Tone: {req.tone}
 Audience: {req.audience}
 Intent: {req.intent}
 
-Instructions:
-- Produce clean readable text.
-- Do NOT use markdown formatting.
-- Do NOT include symbols like **, ###, or ---.
-- Format the output exactly like a real {req.content_type}.
+Guidelines:
+- Write in a natural and engaging way.
+- Adapt vocabulary and style for the target audience.
+- Maintain logical flow and clarity.
+- Expand ideas when appropriate to create well-structured content.
+- Avoid markdown, bullet symbols, or formatting marks like **, ###, or ---.
+- Produce polished content that could realistically appear in a real {req.content_type}.
 
-Original Text:
+Length:
+Write approximately 2 to 3 well-developed paragraphs unless the content type requires a different structure.
+
+User Input:
 {req.text}
+
+Final Output:
 """
 
     body = {

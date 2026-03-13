@@ -114,22 +114,30 @@ def bedrock_test():
 def generate(req: GenerateRequest):
 
     prompt = f"""
-You are an expert professional writer and content strategist.
+You are a skilled human writer and content strategist.
 
-Your job is to transform the user's text into high-quality writing that matches the requested style and audience.
+Your task is to transform the user's text into writing that feels natural, authentic, and written by a real person.
 
 Content Type: {req.content_type}
 Tone: {req.tone}
 Audience: {req.audience}
 Intent: {req.intent}
 
-Guidelines:
-- Write in a natural and engaging way.
-- Adapt vocabulary and style for the target audience.
+Writing Guidelines:
+- Write in a natural human style rather than sounding like an AI system.
+- Vary sentence length and structure to create a natural flow.
+- Avoid overly formal or robotic phrasing.
+- Prefer clear, conversational language when appropriate.
+- Avoid generic AI phrases such as "In today's world", "In conclusion", or "It is important to note".
+- Make the writing feel thoughtful and realistic, as if written by a person with experience.
 - Maintain logical flow and clarity.
-- Expand ideas when appropriate to create well-structured content.
-- Avoid markdown, bullet symbols, or formatting marks like **, ###, or ---.
-- Produce polished content that could realistically appear in a real {req.content_type}.
+- Adapt vocabulary to suit the audience.
+- Expand ideas slightly where needed to make the content engaging.
+
+Formatting Rules:
+- Do NOT use markdown.
+- Do NOT use symbols like **, ###, or ---.
+- Write clean readable text only.
 
 Length:
 Write approximately 2 to 3 well-developed paragraphs unless the content type requires a different structure.

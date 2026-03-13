@@ -18,32 +18,40 @@ export default function HomePage() {
 
   const handleGenerate = async () => {
 
-    setLoading(true)
-
-    try {
-
-      const res = await fetch("http://localhost:8000/generate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          text: text,
-          content_type: contentType,
-          tone: tone,
-          audience: audience,
-          intent: intent
-        })
-      })
-
-      const data = await res.json()
-      setOutput(data.generated_text)
-
-    } catch (err) {
-      console.error(err)
-    }
-
-    setLoading(false)
+  if (audioRef.current) {
+    audioRef.current.pause()
+    audioRef.current.currentTime = 0
+    audioRef.current = null
+    setSpeaking(false)
   }
 
+  setLoading(true)
+
+  try {
+
+    const res = await fetch("http://localhost:8000/generate", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        text: text,
+        content_type: contentType,
+        tone: tone,
+        audience: audience,
+        intent: intent
+      })
+    })
+
+    const data = await res.json()
+    setOutput(data.generated_text)
+
+  } catch (err) {
+    console.error(err)
+  }
+
+  setLoading(false)
+}
   const handleSpeak = async () => {
 
     if (!output) return

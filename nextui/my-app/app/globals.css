@@ -1,1 +1,33 @@
 @import "tailwindcss";
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  height: 100%;
+  background: #09090b;
+  color: #e4e4e7;
+  overflow-x: hidden;
+}
+
+select {
+  -moz-appearance: none;
+  appearance: none;
+}
+
+input:-webkit-autofill,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0px 1000px #18181b inset;
+  -webkit-text-fill-color: #e4e4e7;
+  caret-color: #e4e4e7;
+}

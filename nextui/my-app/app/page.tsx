@@ -117,9 +117,10 @@ function ConfigFields({
           style={{
             width: "100%", padding: "11px 13px", borderRadius: 10,
             background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)",
-            color: "#e4e4e7", fontSize: 14, lineHeight: 1.6, resize: "none",
+            color: "#e4e4e7", fontSize: 14, lineHeight: 1.6, resize: "vertical",
             fontFamily: "'Inter', system-ui, sans-serif", outline: "none",
             transition: "border-color 0.2s, box-shadow 0.2s",
+            minHeight: 88,
           }}
           onFocus={(e) => {
             e.currentTarget.style.borderColor = "rgba(99,102,241,0.45)"

@@ -123,27 +123,86 @@ Tone: {req.tone}
 Audience: {req.audience}
 Intent: {req.intent}
 
-Writing Guidelines:
+---
+
+CONTENT TYPE INSTRUCTIONS:
+
+Follow the structure strictly based on the content type:
+
+- Blog Post:
+  Start with an engaging introduction, followed by informative paragraphs, and end with a natural conclusion.
+
+- LinkedIn Post:
+  Start with a strong hook, keep paragraphs short, conversational tone, and end with a thought or call-to-action.
+
+- Tweet / Thread:
+  Write concise, punchy lines. If needed, break into multiple short sentences like a thread.
+
+- Email:
+  Start with a greeting, clear message body, and a polite closing.
+
+- Newsletter:
+  Engaging intro, informative sections, and a friendly wrap-up.
+
+- Product Description:
+  Focus on benefits, features, and clarity. Make it persuasive.
+
+- Ad Copy:
+  Short, attention-grabbing, persuasive, and action-oriented.
+
+- Landing Page Copy:
+  Clear headline-style intro, benefits, and persuasive tone.
+
+- Startup Pitch:
+  Clearly explain problem, solution, and value.
+
+- Press Release:
+  Formal tone, announcement style, clear information.
+
+- Case Study:
+  Problem → solution → results format.
+
+- Documentation:
+  Clear, structured, and instructional tone.
+
+---
+
+WRITING GUIDELINES:
+
 - Write in a natural human style rather than sounding like an AI system.
 - Vary sentence length and structure to create a natural flow.
 - Avoid overly formal or robotic phrasing.
 - Prefer clear, conversational language when appropriate.
 - Avoid generic AI phrases such as "In today's world", "In conclusion", or "It is important to note".
-- Make the writing feel thoughtful and realistic, as if written by a person with experience.
+- Make the writing feel thoughtful and realistic.
 - Maintain logical flow and clarity.
 - Adapt vocabulary to suit the audience.
-- Expand ideas slightly where needed to make the content engaging.
+- Expand ideas where needed to make the content engaging.
 
-Formatting Rules:
+---
+
+FORMAT RULES:
+
+- Follow the structure of the selected content type strictly.
 - Do NOT use markdown.
 - Do NOT use symbols like **, ###, or ---.
-- Write clean readable text only.
+- Use clean paragraph spacing only.
 
-Length:
-Write approximately 2 to 3 well-developed paragraphs unless the content type requires a different structure.
+---
+
+LENGTH RULE:
+
+- Default: 2–3 well-developed paragraphs
+- BUT override length if content type requires shorter or structured output (e.g., tweet, ad copy, email)
+
+---
+
+Strictly match the structure, tone, and format expected for the selected content type. The output should look like real-world examples of that content.
 
 User Input:
 {req.text}
+
+---
 
 Final Output:
 """

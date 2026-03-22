@@ -1,5 +1,6 @@
 import "./globals.css"
 import { ReactNode } from "react"
+import { Analytics } from "@vercel/analytics/next"
 
 export const metadata = {
   title: "NovaWrite — AI Content Studio",
@@ -11,6 +12,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" className="dark">
       <body>
         {children}
+        <Analytics />
       </body>
     </html>
   )
